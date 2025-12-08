@@ -1,0 +1,734 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1288</width>
+    <height>786</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QTabWidget" name="tabWidget">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>30</y>
+      <width>991</width>
+      <height>481</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* Thème Rose/Saumon créatif pour l'interface d'événements */
+
+/* Style général de la fenêtre */
+QWidget {
+    background-color: #fff0f5; /* Rose lavande très clair */
+    color: #8b475d; /* Rose foncé */
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* ===== STYLE DES ONGLETS (TAB WIDGET) ===== */
+QTabWidget::pane {
+    border: 3px solid #ffb6c1;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    margin: 5px;
+}
+
+QTabWidget::tab-bar {
+    alignment: center;
+}
+
+QTabBar::tab {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #ffe4e9, stop: 0.4 #ffd1dc, stop: 1 #ffb6c1);
+    border: 2px solid #ff91a4;
+    border-bottom: none;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    min-width: 90px;
+    padding: 10px 15px;
+    margin-right: 2px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    color: #8b475d;
+}
+
+QTabBar::tab:selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #ffffff, stop: 1 #ffd1dc);
+    border: 2px solid #ff6b8b;
+    font-weight: bolder;
+}
+
+QTabBar::tab:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #ffffff, stop: 1 #ff91a4);
+}
+
+/* Style des boutons principaux */
+QPushButton {
+    background-color: #ffd1dc; /* Rose pastel */
+    color: #8b475d;
+    border: 2px solid #ffb6c1;
+    border-radius: 15px;
+    padding: 10px 20px;
+    font-weight: bold;
+    margin: 3px;
+    font-size: 14px;
+}
+
+QPushButton:hover {
+    background-color: #ffb6c1;
+    border: 2px solid #ff91a4;
+}
+
+QPushButton:pressed {
+    background-color: #ff91a4;
+}
+
+/* Style spécifique pour chaque bouton avec des couleurs différentes */
+QPushButton[text=&quot;Ajouter&quot;] {
+    background-color: #ffd1dc; /* Rose clair */
+    border: 2px solid #ffb6c1;
+    color: #8b475d;
+}
+
+QPushButton[text=&quot;Afficher&quot;] {
+    background-color: #ffcccb; /* Saumon clair */
+    border: 2px solid #ffa07a;
+    color: #8b475d;
+}
+
+QPushButton[text=&quot;Modifier&quot;] {
+    background-color: #f8c8dc; /* Rose poudré */
+    border: 2px solid #f4acb6;
+    color: #8b475d;
+}
+
+QPushButton[text=&quot;Supprimer&quot;] {
+    background-color: #ffb7c5; /* Rose corail */
+    border: 2px solid #ff91a4;
+    color: #8b475d;
+}
+
+/* Style des champs de saisie */
+QLineEdit {
+    background-color: #ffffff;
+    border: 2px solid #ffd1dc;
+    border-radius: 10px;
+    padding: 8px 12px;
+    color: #8b475d;
+    font-size: 14px;
+}
+
+QLineEdit:focus {
+    border: 2px solid #ff91a4;
+    background-color: #fffafafa;
+}
+
+/* Style des labels */
+QLabel {
+    color: #8b475d;
+    font-weight: bold;
+    padding: 5px;
+    background-color: rgba(255, 240, 245, 0.7); /* Fond rose très léger */
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Style du titre &quot;Ajouter un evenement&quot; */
+QLabel[text=&quot;Ajouter un evenement&quot;] {
+    font-size: 18px;
+    font-weight: bold;
+    color: #8b475d;
+    background-color: rgba(255, 209, 220, 0.8);
+    padding: 10px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* Style du bouton &quot;ajouter&quot; en bas */
+QPushButton[text=&quot;ajouter&quot;] {
+    background-color: #ffb6c1; /* Rose moyen */
+    border: 2px solid #ff91a4;
+    color: #8b475d;
+    border-radius: 20px;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+QPushButton[text=&quot;ajouter&quot;]:hover {
+    background-color: #ff91a4;
+}
+
+/* Style pour les champs numériques */
+QLineEdit[placeholderText=&quot;0&quot;] {
+    background-color: #fffaf0;
+    border: 2px solid #ffebcd;
+}
+
+/* Style pour le champ date */
+QLineEdit[text=&quot;1/1/2000&quot;] {
+    background-color: #fff0f5;
+    border: 2px solid #ffd1dc;
+}
+
+/* Style pour les QTextEdit dans les table widgets */
+QTextEdit {
+    background-color: #ffffff;
+    border: 2px solid #ffd1dc;
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: #8b475d;
+    font-size: 14px;
+    selection-background-color: #ffb6c1;
+}
+
+QTextEdit:focus {
+    border: 2px solid #ff91a4;
+    background-color: #fffafafa;
+}
+
+/* Style pour les QTableWidget */
+QTableWidget {
+    background-color: #ffffff;
+    border: 2px solid #ffd1dc;
+    border-radius: 8px;
+    gridline-color: #ffd1dc;
+    font-size: 14px;
+}
+
+QTableWidget::item {
+    padding: 6px;
+    border-bottom: 1px solid #ffe4e9;
+    color: #8b475d;
+}
+
+QTableWidget::item:selected {
+    background-color: #ffb6c1;
+    color: #8b475d;
+}
+
+QHeaderView::section {
+    background-color: #ffd1dc;
+    color: #8b475d;
+    padding: 8px;
+    border: 1px solid #ffb6c1;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Effets d'ombre légers pour la profondeur */
+QPushButton, QLineEdit, QLabel, QTextEdit, QTableWidget {
+    border-radius: 10px;
+}
+
+/* Style pour le layout général */
+QWidget#centralWidget {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #fff0f5, stop: 1 #ffe4e9);
+    border-radius: 15px;
+}
+
+/* Style pour les cases à cocher */
+QCheckBox {
+    color: #8b475d;
+    font-size: 14px;
+    spacing: 6px;
+}
+
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffb6c1;
+    border-radius: 4px;
+    background: white;
+}
+
+QCheckBox::indicator:checked {
+    background: #ff91a4;
+    border: 2px solid #ff6b8b;
+}</string>
+    </property>
+    <property name="currentIndex">
+     <number>6</number>
+    </property>
+    <widget class="QWidget" name="tab">
+     <attribute name="title">
+      <string>Authentification</string>
+     </attribute>
+     <widget class="QWidget" name="formLayoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>90</y>
+        <width>931</width>
+        <height>311</height>
+       </rect>
+      </property>
+      <layout class="QFormLayout" name="formLayout_2">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_2">
+         <property name="text">
+          <string>ID:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_3">
+         <property name="text">
+          <string>Mot de passe:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="authId"/>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="authMdp"/>
+       </item>
+       <item row="2" column="1">
+        <widget class="QPushButton" name="btnVerifierAuth">
+         <property name="text">
+          <string>se connecter</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QLabel" name="labelAuthStatus">
+      <property name="geometry">
+       <rect>
+        <x>430</x>
+        <y>20</y>
+        <width>181</width>
+        <height>35</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Veuillez vous authentifier</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_2">
+     <attribute name="title">
+      <string>Ajout</string>
+     </attribute>
+     <widget class="QWidget" name="formLayoutWidget_2">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>40</y>
+        <width>801</width>
+        <height>363</height>
+       </rect>
+      </property>
+      <layout class="QFormLayout" name="formLayout_3">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_4">
+         <property name="text">
+          <string>ID:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="0">
+        <widget class="QLabel" name="label_5">
+         <property name="text">
+          <string>Poste:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLabel" name="label_6">
+         <property name="text">
+          <string>Sexe:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="label_7">
+         <property name="text">
+          <string>Mot de passe:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_8">
+         <property name="text">
+          <string>Email:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="label_9">
+         <property name="text">
+          <string>Numéro:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_10">
+         <property name="text">
+          <string>Nom:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QLineEdit" name="numAjout"/>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="idAjout"/>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="emailAjout"/>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="nomAjout"/>
+       </item>
+       <item row="4" column="1">
+        <widget class="QLineEdit" name="mdpAjout"/>
+       </item>
+       <item row="5" column="1">
+        <widget class="QComboBox" name="sexeAjout"/>
+       </item>
+       <item row="6" column="1">
+        <widget class="QComboBox" name="posteAjout"/>
+       </item>
+       <item row="7" column="1">
+        <widget class="QPushButton" name="btnAjouter">
+         <property name="text">
+          <string>Ajouter</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_3">
+     <attribute name="title">
+      <string>Modifier</string>
+     </attribute>
+     <widget class="QWidget" name="formLayoutWidget_3">
+      <property name="geometry">
+       <rect>
+        <x>60</x>
+        <y>40</y>
+        <width>801</width>
+        <height>363</height>
+       </rect>
+      </property>
+      <layout class="QFormLayout" name="formLayout_4">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_11">
+         <property name="text">
+          <string>ID:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="0">
+        <widget class="QLabel" name="label_12">
+         <property name="text">
+          <string>Poste:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLabel" name="label_13">
+         <property name="text">
+          <string>Sexe:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="label_14">
+         <property name="text">
+          <string>Mot de passe:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_15">
+         <property name="text">
+          <string>Email:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="label_16">
+         <property name="text">
+          <string>Numéro:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_17">
+         <property name="text">
+          <string>Nom:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QLineEdit" name="numMod"/>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="idMod"/>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="emailMod"/>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="nomMod"/>
+       </item>
+       <item row="4" column="1">
+        <widget class="QLineEdit" name="mdpMod"/>
+       </item>
+       <item row="5" column="1">
+        <widget class="QComboBox" name="sexeMod"/>
+       </item>
+       <item row="6" column="1">
+        <widget class="QComboBox" name="posteMod"/>
+       </item>
+       <item row="7" column="1">
+        <widget class="QPushButton" name="btnModifier">
+         <property name="text">
+          <string>Modifier</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_4">
+     <attribute name="title">
+      <string>Supprimer</string>
+     </attribute>
+     <widget class="QWidget" name="formLayoutWidget_4">
+      <property name="geometry">
+       <rect>
+        <x>60</x>
+        <y>90</y>
+        <width>751</width>
+        <height>99</height>
+       </rect>
+      </property>
+      <layout class="QFormLayout" name="formLayout_5">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_18">
+         <property name="text">
+          <string>Entrer  ID:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="idDel"/>
+       </item>
+       <item row="1" column="1">
+        <widget class="QPushButton" name="btnSupprimer">
+         <property name="text">
+          <string>Supprimer</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_5">
+     <attribute name="title">
+      <string>Liste</string>
+     </attribute>
+     <widget class="QWidget" name="formLayoutWidget_5">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>20</y>
+        <width>921</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <layout class="QFormLayout" name="formLayout_6">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_19">
+         <property name="text">
+          <string>Recherche</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="searchNom"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QComboBox" name="triCombo">
+      <property name="geometry">
+       <rect>
+        <x>720</x>
+        <y>90</y>
+        <width>131</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="toolTip">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+      <item>
+       <property name="text">
+        <string>Tri </string>
+       </property>
+      </item>
+     </widget>
+     <widget class="QTableView" name="tableEmployes">
+      <property name="geometry">
+       <rect>
+        <x>50</x>
+        <y>120</y>
+        <width>891</width>
+        <height>201</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnExportPDF">
+      <property name="geometry">
+       <rect>
+        <x>250</x>
+        <y>340</y>
+        <width>491</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Exporter PDF</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_6">
+     <attribute name="title">
+      <string>congés </string>
+     </attribute>
+     <widget class="QWidget" name="formLayoutWidget_6">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>30</y>
+        <width>801</width>
+        <height>311</height>
+       </rect>
+      </property>
+      <layout class="QFormLayout" name="formLayout_7">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_20">
+         <property name="text">
+          <string>Employé:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_23">
+         <property name="text">
+          <string>Date début:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_22">
+         <property name="text">
+          <string>Date fin:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="label_21">
+         <property name="text">
+          <string>Motif:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QComboBox" name="comboEmployeConge"/>
+       </item>
+       <item row="1" column="1">
+        <widget class="QDateEdit" name="dateDebutConge"/>
+       </item>
+       <item row="2" column="1">
+        <widget class="QDateEdit" name="dateFinConge"/>
+       </item>
+       <item row="3" column="1">
+        <widget class="QComboBox" name="motifConge"/>
+       </item>
+       <item row="4" column="1">
+        <widget class="QPushButton" name="btnAjouterConge">
+         <property name="text">
+          <string> Ajouter congé</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="QPushButton" name="btnVerifierConflits">
+         <property name="text">
+          <string>Vérifier confits</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_7">
+     <attribute name="title">
+      <string>statistiques</string>
+     </attribute>
+     <widget class="QGroupBox" name="statsWidget">
+      <property name="geometry">
+       <rect>
+        <x>150</x>
+        <y>50</y>
+        <width>621</width>
+        <height>231</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true"/>
+      </property>
+      <property name="title">
+       <string>Statistiques des Employés</string>
+      </property>
+      <widget class="QPushButton" name="pushButton_8">
+       <property name="geometry">
+        <rect>
+         <x>30</x>
+         <y>70</y>
+         <width>491</width>
+         <height>29</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Générer statistiques </string>
+       </property>
+      </widget>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1288</width>
+     <height>26</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
